@@ -209,10 +209,27 @@ class _MyHomePageState extends State<MyHomePage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Echo(text: 'Hello World'),
+
                   const Text('You have pushed the button this many times:'),
+
                   Text(
                     '$_counter',
                     style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+
+                  TextButton(
+                    child: Text("open new route"),
+                    onPressed: () {
+                      //导航到新路由
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) {
+                            return NewRoute();
+                          },
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -404,6 +421,16 @@ class _CarouselWidgetState extends State<CarouselWidget> {
             ),
         ],
       ),
+    );
+  }
+}
+
+class NewRoute extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("New route")),
+      body: Center(child: Text("This is new route")),
     );
   }
 }
