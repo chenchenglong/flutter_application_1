@@ -427,13 +427,93 @@ class _CarouselWidgetState extends State<CarouselWidget> {
 }
 
 class NewRoute extends StatelessWidget {
+  void _onPressed({required String name}) {
+    print("onPressed $name");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("New route")),
       body: Center(
         child: Column(
-          children: [Text("This is new route"), RandomWordsWidget()],
+          children: [
+            // Text
+            RandomWordsWidget(),
+            Text("This is new route"),
+            Text("Hello world", textAlign: TextAlign.left),
+
+            Text(
+              "Hello world! I'm Jack. " * 8,
+              style: TextStyle(fontSize: 20),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+
+            Text("Hello world", textScaleFactor: 1.5),
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: "Home: "),
+                  TextSpan(
+                    text: "https://flutterchina.club",
+                    style: TextStyle(color: Colors.blue),
+                  ),
+                ],
+              ),
+            ),
+            DefaultTextStyle(
+              //1.设置文本默认样式
+              style: TextStyle(color: Colors.red, fontSize: 20.0),
+              textAlign: TextAlign.start,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text("hello world"),
+                  Text("I am Jack"),
+                  Text(
+                    "I am Jack",
+                    style: TextStyle(
+                      inherit: false, //2.不继承默认样式
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // Button
+            ElevatedButton(
+              child: Text("normal"),
+              onPressed: () {
+                print("normal");
+              },
+            ),
+            OutlinedButton(
+              child: Text("normal"),
+              onPressed: () => _onPressed(name: "outlined"),
+            ),
+            IconButton(
+              icon: Icon(Icons.thumb_up),
+              onPressed: () => _onPressed(name: "thumb_up"),
+            ),
+            ElevatedButton.icon(
+              icon: Icon(Icons.send),
+              label: Text("发送"),
+              onPressed: () => _onPressed(name: "send"),
+            ),
+            OutlinedButton.icon(
+              icon: Icon(Icons.add),
+              label: Text("添加"),
+              onPressed: () => _onPressed(name: "add"),
+            ),
+            TextButton.icon(
+              icon: Icon(Icons.info),
+              label: Text("详情"),
+              onPressed: () => _onPressed(name: "info"),
+            ),
+            ImageWidget(),
+            AnimatedWidget(),
+          ],
         ),
       ),
     );
@@ -448,6 +528,51 @@ class RandomWordsWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Text(wordPair.toString()),
+    );
+  }
+}
+
+class ImageWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      "assets/images/image_1.png",
+      width: 100,
+      height: 100,
+      fit: BoxFit.cover,
+    );
+  }
+}
+
+// 动画
+class AnimatedWidget extends StatefulWidget {
+  @override
+  State<AnimatedWidget> createState() => _AnimatedWidgetState();
+}
+
+class _AnimatedWidgetState extends State<AnimatedWidget> {
+  bool _isExpanded = false;
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _isExpanded = !_isExpanded;
+        });
+      },
+      child: AnimatedContainer(
+        duration: Duration(seconds: 2),
+        width: _isExpanded ? 200 : 100,
+        height: _isExpanded ? 200 : 100,
+        color: Colors.red,
+        padding: EdgeInsets.symmetric(
+          horizontal: _isExpanded ? 80 : 0,
+          vertical: _isExpanded ? 80 : 0,
+        ),
+        child: Column(
+          children: [ImageWidget(), Text("Hello world"), Text("Hello world")],
+        ),
+      ),
     );
   }
 }
