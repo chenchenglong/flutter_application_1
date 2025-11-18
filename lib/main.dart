@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -11,6 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      // 应用名称
       title: 'Flutter Demo',
       theme: ThemeData(
         // This is the theme of your application.
@@ -28,8 +30,10 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueGrey[600]!),
+        // 主题颜色
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
       ),
+      // 应用首页路由
       home: const MyHomePage(title: 'Home'),
     );
   }
@@ -61,7 +65,7 @@ class _MyHomePageState extends State<MyHomePage> {
     print(a);
     int? i;
     i = 10;
-    print(i! * 8);
+    print(i * 8);
 
     setState(() {
       // This call to setState tells the Flutter framework that something has
@@ -92,29 +96,126 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
+      body: SingleChildScrollView(
         child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
           children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+            const SizedBox(height: 20),
+            // 轮播图展示
+            CarouselWidget(
+              items: [
+                CarouselItem(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [Colors.blue.shade400, Colors.blue.shade700],
+                      ),
+                    ),
+                    child: const Center(
+                      child: Text(
+                        '轮播图 1',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  onTap: () {
+                    print('点击了第1张图');
+                  },
+                ),
+                CarouselItem(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.purple.shade400,
+                          Colors.purple.shade700,
+                        ],
+                      ),
+                    ),
+                    child: const Center(
+                      child: Text(
+                        '轮播图 2',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  onTap: () {
+                    print('点击了第2张图');
+                  },
+                ),
+                CarouselItem(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.orange.shade400,
+                          Colors.orange.shade700,
+                        ],
+                      ),
+                    ),
+                    child: const Center(
+                      child: Text(
+                        '轮播图 3',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  onTap: () {
+                    print('点击了第3张图');
+                  },
+                ),
+                CarouselItem(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [Colors.green.shade400, Colors.green.shade700],
+                      ),
+                    ),
+                    child: const Center(
+                      child: Text(
+                        '轮播图 4',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  onTap: () {
+                    print('点击了第4张图');
+                  },
+                ),
+              ],
+              height: 200,
+              autoPlay: true,
+              autoPlayInterval: const Duration(seconds: 3),
+            ),
+            const SizedBox(height: 40),
+            // 原有的计数器部分
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Echo(text: 'Hello World'),
+                  const Text('You have pushed the button this many times:'),
+                  Text(
+                    '$_counter',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -123,6 +224,185 @@ class _MyHomePageState extends State<MyHomePage> {
         onPressed: _incrementCounter,
         tooltip: 'Increment',
         child: const Icon(Icons.add),
+      ),
+    );
+  }
+}
+
+class Echo extends StatelessWidget {
+  const Echo({
+    Key? key,
+    required this.text,
+    this.backgroundColor = Colors.grey, //默认为灰色
+  }) : super(key: key);
+
+  final String text;
+  final Color backgroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Container(color: backgroundColor, child: Text(text)),
+    );
+  }
+}
+
+/// 轮播图项
+class CarouselItem {
+  final Widget child;
+  final VoidCallback? onTap;
+
+  CarouselItem({required this.child, this.onTap});
+}
+
+/// 轮播图组件
+class CarouselWidget extends StatefulWidget {
+  /// 轮播项列表
+  final List<CarouselItem> items;
+
+  /// 轮播图高度
+  final double height;
+
+  /// 是否自动播放
+  final bool autoPlay;
+
+  /// 自动播放间隔
+  final Duration autoPlayInterval;
+
+  /// 指示器位置
+  final AlignmentGeometry indicatorAlignment;
+
+  /// 指示器颜色
+  final Color indicatorColor;
+
+  /// 当前指示器颜色
+  final Color activeIndicatorColor;
+
+  const CarouselWidget({
+    Key? key,
+    required this.items,
+    this.height = 200,
+    this.autoPlay = true,
+    this.autoPlayInterval = const Duration(seconds: 3),
+    this.indicatorAlignment = Alignment.bottomCenter,
+    this.indicatorColor = Colors.white54,
+    this.activeIndicatorColor = Colors.white,
+  }) : super(key: key);
+
+  @override
+  State<CarouselWidget> createState() => _CarouselWidgetState();
+}
+
+class _CarouselWidgetState extends State<CarouselWidget> {
+  late PageController _pageController;
+  int _currentPage = 0;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(initialPage: 0);
+
+    if (widget.autoPlay && widget.items.length > 1) {
+      _startAutoPlay();
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  /// 开始自动播放
+  void _startAutoPlay() {
+    _timer?.cancel();
+    _timer = Timer.periodic(widget.autoPlayInterval, (timer) {
+      if (_pageController.hasClients) {
+        int nextPage = (_currentPage + 1) % widget.items.length;
+        _pageController.animateToPage(
+          nextPage,
+          duration: const Duration(milliseconds: 350),
+          curve: Curves.easeInOut,
+        );
+      }
+    });
+  }
+
+  /// 停止自动播放
+  void _stopAutoPlay() {
+    _timer?.cancel();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.items.isEmpty) {
+      return SizedBox(
+        height: widget.height,
+        child: const Center(child: Text('暂无数据')),
+      );
+    }
+
+    return SizedBox(
+      height: widget.height,
+      child: Stack(
+        children: [
+          // 轮播内容
+          GestureDetector(
+            onPanDown: (_) {
+              // 用户开始触摸时暂停自动播放
+              if (widget.autoPlay) {
+                _stopAutoPlay();
+              }
+            },
+            onPanEnd: (_) {
+              // 用户结束触摸后恢复自动播放
+              if (widget.autoPlay) {
+                _startAutoPlay();
+              }
+            },
+            child: PageView.builder(
+              controller: _pageController,
+              onPageChanged: (index) {
+                setState(() {
+                  _currentPage = index;
+                });
+              },
+              itemCount: widget.items.length,
+              itemBuilder: (context, index) {
+                final item = widget.items[index];
+                return GestureDetector(onTap: item.onTap, child: item.child);
+              },
+            ),
+          ),
+
+          // 指示器
+          if (widget.items.length > 1)
+            Align(
+              alignment: widget.indicatorAlignment,
+              child: Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: List.generate(
+                    widget.items.length,
+                    (index) => Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      width: _currentPage == index ? 24 : 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: _currentPage == index
+                            ? widget.activeIndicatorColor
+                            : widget.indicatorColor,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
