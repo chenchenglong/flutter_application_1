@@ -35,7 +35,8 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
       ),
       // 应用首页路由
-      home: const MyHomePage(title: 'Home'),
+      // home: const MyHomePage(title: 'Home'),
+      home: TestRoute(),
     );
   }
 }
@@ -249,10 +250,10 @@ class _MyHomePageState extends State<MyHomePage> {
 
 class Echo extends StatelessWidget {
   const Echo({
-    Key? key,
+    super.key,
     required this.text,
     this.backgroundColor = Colors.grey, //默认为灰色
-  }) : super(key: key);
+  });
 
   final String text;
   final Color backgroundColor;
@@ -297,7 +298,7 @@ class CarouselWidget extends StatefulWidget {
   final Color activeIndicatorColor;
 
   const CarouselWidget({
-    Key? key,
+    super.key,
     required this.items,
     this.height = 200,
     this.autoPlay = true,
@@ -305,7 +306,7 @@ class CarouselWidget extends StatefulWidget {
     this.indicatorAlignment = Alignment.bottomCenter,
     this.indicatorColor = Colors.white54,
     this.activeIndicatorColor = Colors.white,
-  }) : super(key: key);
+  });
 
   @override
   State<CarouselWidget> createState() => _CarouselWidgetState();
@@ -427,6 +428,8 @@ class _CarouselWidgetState extends State<CarouselWidget> {
 }
 
 class NewRoute extends StatelessWidget {
+  const NewRoute({super.key});
+
   void _onPressed({required String name}) {
     print("onPressed $name");
   }
@@ -521,6 +524,8 @@ class NewRoute extends StatelessWidget {
 }
 
 class RandomWordsWidget extends StatelessWidget {
+  const RandomWordsWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     // 生成随机字符串
@@ -533,6 +538,8 @@ class RandomWordsWidget extends StatelessWidget {
 }
 
 class ImageWidget extends StatelessWidget {
+  const ImageWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Image.asset(
@@ -546,6 +553,8 @@ class ImageWidget extends StatelessWidget {
 
 // 动画
 class AnimatedWidget extends StatefulWidget {
+  const AnimatedWidget({super.key});
+
   @override
   State<AnimatedWidget> createState() => _AnimatedWidgetState();
 }
@@ -571,6 +580,36 @@ class _AnimatedWidgetState extends State<AnimatedWidget> {
         ),
         child: Column(
           children: [ImageWidget(), Text("Hello world"), Text("Hello world")],
+        ),
+      ),
+    );
+  }
+}
+
+// TEST
+class TestRoute extends StatelessWidget {
+  const TestRoute({super.key});
+
+  void _onPressed({required String name}) {
+    print("__onPressed $name");
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("test")),
+      body: Center(
+        child: Column(
+          children: [
+            Text("test"),
+            Text("test2"),
+            ElevatedButton(
+              child: Text("normal"),
+              onPressed: () {
+                _onPressed(name: "normal");
+              },
+            ),
+          ],
         ),
       ),
     );
