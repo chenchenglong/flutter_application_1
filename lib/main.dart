@@ -2,7 +2,23 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:english_words/english_words.dart';
 
+// sum
+int sum(int a, int b) {
+  return a + b;
+}
+
 void main() {
+  var year = 1977;
+
+  List<int> list = [1, 2, 3, 4, 5];
+  for (int i = 0; i < list.length; i++) {
+    print('number: ${list[i]}');
+  }
+
+  print('Hello, World!');
+  print(sum(1, 2));
+  print(year);
+
   runApp(const MyApp());
 }
 
@@ -597,18 +613,18 @@ class TestRoute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("test")),
+      appBar: AppBar(title: Text("__")),
       body: Center(
         child: Column(
           children: [
-            Text("test"),
-            Text("test2"),
-            ElevatedButton(
-              child: Text("normal"),
-              onPressed: () {
-                _onPressed(name: "normal");
-              },
-            ),
+            Text("text"),
+            // Text("test2"),
+            // ElevatedButton(
+            //   child: Text("normal"),
+            //   onPressed: () {
+            //     _onPressed(name: "normal");
+            //   },
+            // ),
           ],
         ),
       ),
