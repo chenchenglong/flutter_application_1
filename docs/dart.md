@@ -11,3 +11,8 @@
 * Inheritance and abstract classes
 * Async
 * Exceptions
+
+### Types
+* num
+  * int
+  * double
